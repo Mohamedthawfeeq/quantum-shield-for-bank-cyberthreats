@@ -157,11 +157,6 @@ QuantumShield's security indicators are based on **NIST Post-Quantum Cryptograph
 
 ---
 
-## 📄 License
-
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
-
----
 
 <p align="center">
   Built with ❤️ for the future of banking security &nbsp;|&nbsp; QuantumShield © 2024
