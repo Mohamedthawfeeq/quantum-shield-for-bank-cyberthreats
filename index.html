@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantumShield – AI Banking Security Platform</title>
+  <meta name="description" content="QuantumShield is a quantum-safe AI-powered Banking Security Operations Center (SOC) dashboard for real-time insider threat detection and response." />
+  <meta name="theme-color" content="#0B1220" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- SheetJS (xlsx) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ─────────────────────────────────────────────────────────────
+     LOADING SCREEN
+──────────────────────────────────────────────────────────────── -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-logo">🛡️</div>
+  <div class="loading-text">QuantumShield</div>
+  <div class="loading-bar-wrap">
+    <div class="loading-bar"></div>
+  </div>
+  <div class="loading-status" id="loadingStatus">INITIALIZING QUANTUM SECURITY ENGINE...</div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────────
+     EMPLOYEE DETAIL MODAL
+──────────────────────────────────────────────────────────────── -->
+<div class="modal-overlay" id="employeeModal" role="dialog" aria-modal="true" aria-label="Employee Details">
+  <div class="modal" id="modalContent">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-header" id="modalHeader"></div>
+    <div class="modal-details" id="modalDetails"></div>
+    <div class="modal-timeline" id="modalTimeline"></div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────────
+     CONFIRM DIALOG
+──────────────────────────────────────────────────────────────── -->
+<div class="confirm-overlay" id="confirmOverlay" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="confirm-dialog" id="confirmDialog">
+    <span class="confirm-icon" id="confirmIcon">⚠️</span>
+    <div class="confirm-title" id="confirmTitle">Confirm Action</div>
+    <div class="confirm-msg" id="confirmMsg"></div>
+    <div class="confirm-btns">
+      <button class="btn-cancel" id="confirmCancel">Cancel</button>
+      <button id="confirmOk">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────────
+     TOAST NOTIFICATION STACK
+──────────────────────────────────────────────────────────────── -->
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ─────────────────────────────────────────────────────────────
+     APP WRAPPER
+──────────────────────────────────────────────────────────────── -->
+<div class="app-wrapper">
+
+  <!-- ════════════════════════════════════════════════════
+       TOP NAVIGATION BAR
+  ═════════════════════════════════════════════════════ -->
+  <nav class="navbar" role="banner">
+    <!-- Logo -->
+    <a href="#" class="nav-logo" aria-label="QuantumShield Home">
+      <div class="logo-shield" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 14l-3-3 1.41-1.41L11 12.17l4.59-4.58L17 9l-6 6z"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">QuantumShield</span>
+        <span class="logo-sub">AI Banking Security Platform</span>
+      </div>
+    </a>
+
+    <!-- Status Badges -->
+    <div class="nav-center">
+      <div class="status-badge protected" title="Quantum Security Status">
+        <span class="dot"></span> Protected
+      </div>
+      <div class="status-badge verified" title="Audit Log Status">
+        <span class="dot"></span> Audit Verified
+      </div>
+      <div class="status-badge quantum" title="CRYSTALS-Kyber Quantum-Resistant Key Exchange">
+        <span class="dot"></span> CRYSTALS-Kyber
+      </div>
+      <div class="status-badge dilithium" title="CRYSTALS-Dilithium Digital Signature">
+        <span class="dot"></span> CRYSTALS-Dilithium
+      </div>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="nav-right">
+      <div class="live-clock" id="liveClock" aria-live="polite">00:00:00</div>
+      <div class="system-health" title="All systems operational">
+        <div class="health-ring"></div>
+        <span>SYSTEMS NOMINAL</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════════════
+       MAIN CONTENT
+  ═════════════════════════════════════════════════════ -->
+  <main class="main-content" role="main">
+
+    <!-- ─── SECTION 1: KPI CARDS ─────────────────────── -->
+    <section aria-label="Key Performance Indicators">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(59,130,246,0.12);">📊</div>
+        <h2>Security Overview</h2>
+        <div class="section-divider"></div>
+        <span class="section-tag">LIVE</span>
+      </div>
+      <div class="kpi-grid" id="kpiGrid">
+        <!-- KPI cards injected by JS -->
+      </div>
+    </section>
+
+    <!-- ─── SECTION 2: MAIN DASHBOARD ───────────────── -->
+    <section aria-label="Main Security Dashboard">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(6,182,212,0.12);">🔍</div>
+        <h2>Real-Time Monitoring</h2>
+        <div class="section-divider"></div>
+        <span class="section-tag" id="alertCounter">0 ALERTS</span>
+      </div>
+
+      <div class="dashboard-grid">
+
+        <!-- LEFT: Activity Feed -->
+        <div class="glass activity-feed" role="log" aria-label="Live Activity Feed" aria-live="polite">
+          <div class="section-header" style="margin-bottom:14px;">
+            <span style="font-size:13px;font-weight:700;">📡 Live Activity Feed</span>
+            <div class="section-divider"></div>
+            <span class="status-badge info" style="font-size:9px;padding:2px 7px;">STREAMING</span>
+          </div>
+          <div class="feed-scroll" id="activityFeed">
+            <!-- Feed items injected by JS -->
+          </div>
+        </div>
+
+        <!-- CENTER: Employee Risk Grid -->
+        <div class="glass employee-panel" aria-label="Employee Risk Grid">
+          <div class="section-header" style="margin-bottom:10px;">
+            <span style="font-size:13px;font-weight:700;">👥 Employee Risk Grid</span>
+            <div class="section-divider"></div>
+            <span id="empCount" style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono);">40 EMPLOYEES</span>
+          </div>
+          <div class="emp-search">
+            <input type="text" id="empSearch" placeholder="Search employees…" aria-label="Search employees" />
+            <button class="filter-btn active" id="filterAll" data-filter="all">All</button>
+            <button class="filter-btn" id="filterCritical" data-filter="critical">🔴 Critical</button>
+            <button class="filter-btn" id="filterWarning" data-filter="warning">🟡 Warning</button>
+            <button class="filter-btn" id="filterBlocked" data-filter="blocked">🔒 Blocked</button>
+          </div>
+          <div class="emp-grid-scroll">
+            <div class="emp-grid" id="employeeGrid">
+              <!-- Employee cards injected by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: AI Incident Panel -->
+        <div class="glass ai-panel" aria-label="AI Incident Analysis">
+          <div class="section-header" style="margin-bottom:0;">
+            <span style="font-size:13px;font-weight:700;">🤖 AI Security Assistant</span>
+            <div class="section-divider"></div>
+            <span class="status-badge info" style="font-size:9px;padding:2px 7px;">ACTIVE</span>
+          </div>
+
+          <!-- Threat Card -->
+          <div class="ai-threat-card">
+            <div class="ai-threat-header">
+              <div class="ai-threat-avatar">JK</div>
+              <div class="ai-threat-info">
+                <h3>Jeeva Kumar</h3>
+                <p>Database Administrator</p>
+              </div>
+              <div class="risk-score-big" id="aiRiskScore">98%</div>
+            </div>
+            <div class="ai-explanation">
+              <h4>🔎 AI Behavioral Analysis</h4>
+              <ul>
+                <li>Normal daily download: ~250 customer records</li>
+                <li>Today's download: 5,200+ customer records</li>
+                <li>Unknown USB device connected at 09:12</li>
+                <li>External upload attempt detected at 09:13</li>
+                <li>Behavior indicates possible insider data theft</li>
+              </ul>
+            </div>
+            <div class="ai-response">
+              <h4>⚡ Automated Response Actions</h4>
+              <div class="response-item"><span class="check">✔</span> Session terminated</div>
+              <div class="response-item"><span class="check">✔</span> Account locked</div>
+              <div class="response-item"><span class="check">✔</span> VPN disconnected</div>
+              <div class="response-item"><span class="check">✔</span> Security team notified</div>
+              <div class="response-item"><span class="check">✔</span> Audit evidence digitally signed</div>
+            </div>
+          </div>
+
+          <!-- AI Chatbox -->
+          <div class="ai-chatbox">
+            <div class="chat-header">
+              <div class="ai-dot"></div>
+              QuantumShield AI — Ask me anything
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="chat-msg ai">
+                <div class="chat-bubble">Hello! I'm QuantumShield AI. I've detected a critical insider threat. Ask me about any employee, incident, or security event.</div>
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <input type="text" class="chat-input" id="chatInput" placeholder="Ask about Jeeva's activity…" aria-label="Chat with AI security assistant" />
+              <button class="chat-send" id="chatSend" aria-label="Send message">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /dashboard-grid -->
+    </section>
+
+    <!-- ─── SECTION 3: THREAT TIMELINE + QUANTUM ─────── -->
+    <section aria-label="Threat Timeline and Quantum Security">
+      <div class="bottom-grid">
+
+        <!-- Threat Timeline -->
+        <div class="glass timeline-panel" aria-label="Threat Timeline">
+          <div class="section-header">
+            <div class="section-icon" style="background:rgba(239,68,68,0.12);">⚡</div>
+            <h2>Jeeva Kumar — Threat Timeline</h2>
+            <div class="section-divider"></div>
+            <span class="status-badge" style="background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.3);color:var(--red);font-size:9px;padding:2px 7px;">INCIDENT #QS-2024-001</span>
+          </div>
+          <div class="timeline-track" id="threatTimeline">
+            <!-- Timeline steps injected by JS -->
+          </div>
+        </div>
+
+        <!-- Quantum Security Panel -->
+        <div class="glass quantum-panel" aria-label="Quantum Security Algorithms">
+          <div class="section-header">
+            <div class="section-icon" style="background:rgba(139,92,246,0.12);">⚛️</div>
+            <h2>Quantum Security</h2>
+          </div>
+          <div class="quantum-cards" id="quantumCards">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── SECTION 4: CHARTS ────────────────────────── -->
+    <section aria-label="Analytics Charts">
+      <div class="section-header">
+        <div class="section-icon" style="background:rgba(16,185,129,0.12);">📈</div>
+        <h2>Security Analytics</h2>
+        <div class="section-divider"></div>
+        <span class="section-tag">LAST 7 DAYS</span>
+      </div>
+      <div class="charts-grid">
+        <div class="glass chart-card">
+          <div class="chart-title">Risk Distribution</div>
+          <canvas id="donutChart" aria-label="Risk distribution donut chart"></canvas>
+        </div>
+        <div class="glass chart-card">
+          <div class="chart-title">Employee Activity</div>
+          <canvas id="lineChart" aria-label="Employee activity line chart"></canvas>
+        </div>
+        <div class="glass chart-card">
+          <div class="chart-title">Department Risk</div>
+          <canvas id="barChart" aria-label="Department risk bar chart"></canvas>
+        </div>
+        <div class="glass chart-card">
+          <div class="chart-title">Threat Trend</div>
+          <canvas id="areaChart" aria-label="Threat trend area chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 5: INCIDENTS TABLE ──────────────── -->
+    <section aria-label="Recent Security Incidents">
+      <div class="glass incidents-panel">
+        <div class="section-header" style="margin-bottom:0;">
+          <div class="section-icon" style="background:rgba(239,68,68,0.12);">🚨</div>
+          <h2>Recent Incidents</h2>
+          <div class="section-divider"></div>
+          <span class="section-tag">REAL-TIME</span>
+        </div>
+        <div class="incidents-table-wrap">
+          <table class="incidents-table" id="incidentsTable" role="grid" aria-label="Security incidents table">
+            <thead>
+              <tr>
+                <th>Employee</th>
+                <th>Department</th>
+                <th>Risk Score</th>
+                <th>Status</th>
+                <th>Time</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="incidentsBody">
+              <!-- Injected by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SECTION 6: UPLOAD ────────────────────────── -->
+    <section aria-label="Employee Data Upload">
+      <div class="glass upload-panel">
+        <div class="section-header" style="margin-bottom:16px;">
+          <div class="section-icon" style="background:rgba(59,130,246,0.12);">📂</div>
+          <h2>Import Employee Data</h2>
+          <div class="section-divider"></div>
+          <span class="section-tag">XLSX / CSV</span>
+        </div>
+        <div class="upload-area" id="uploadArea" role="button" tabindex="0" aria-label="Drop files here or click to upload">
+          <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" aria-hidden="true" />
+          <div class="upload-icon">📋</div>
+          <div class="upload-text">Drop your Employee Data file here</div>
+          <div class="upload-sub">or <span onclick="document.getElementById('fileInput').click()">click to browse</span></div>
+          <div class="upload-formats">
+            <span class="format-tag">.xlsx</span>
+            <span class="format-tag">.xls</span>
+            <span class="format-tag">.csv</span>
+          </div>
+        </div>
+        <div id="uploadStatus" style="margin-top:12px;font-size:12px;color:var(--text-secondary);text-align:center;"></div>
+      </div>
+    </section>
+
+  </main><!-- /main-content -->
+</div><!-- /app-wrapper -->
+
+<script src="script.js"></script>
+</body>
+</html>
